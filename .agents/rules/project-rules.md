@@ -44,7 +44,7 @@ This audit runtime-verified SSH access, installed apps, versions, and CLI help; 
 
 - **Do not use fixtures for standard DocType customizations.** This includes Custom Fields, Property Setters, and Custom DocPerms.
 - Always use the **Export Customizations** action from the Customize Form view (which generates JSON files in the app's `custom/` directory) for any modifications or permission changes to standard DocTypes.
-- **Frappe CRM Vue overlay:** any add, edit, delete, or re-apply under `visaguy_frappe_crm/frontend` (except `node_modules` / `dist`) must follow [`.agents/rules/frappe-crm-frontend-overrides.md`](frappe-crm-frontend-overrides.md) and update [`docs/architecture/frappe-crm-frontend-overrides.md`](../../docs/architecture/frappe-crm-frontend-overrides.md) in the same task.
+- **Frappe CRM Vue overlay:** any add, edit, delete, or re-apply under `visaguy_frappe_crm/frontend` (except `node_modules` / `dist`) needs the owner's explicit approval first, and must follow [`.agents/rules/frappe-crm-frontend-overrides.md`](frappe-crm-frontend-overrides.md) and update [`docs/architecture/frappe-crm-frontend-overrides.md`](../../docs/architecture/frappe-crm-frontend-overrides.md) in the same task.
 
 ## Decision and planning discipline
 

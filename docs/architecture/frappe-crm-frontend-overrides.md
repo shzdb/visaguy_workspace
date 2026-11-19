@@ -110,6 +110,7 @@ Older baseline patches often use a single `Customizations: …` line above the c
 
 ## Change log
 
+- **2026-11-18** — Zone-country label for `custom_resident_of_zone_country`. Owner approved on 2026-11-18: new `src/components/custom/zoneCountryLabel.js` and label-only edits in `SidePanelLayout.vue` and `FieldLayout/Field.vue`, wrapped in `#customization` / `#end_customization`. Committed in `visaguy_frappe_crm` `228f548`, merged as `37921a3` (PR tridz-dev/visaguy_frappe_crm#42). Task: `tasks/completed/add-resident-of-zone-country-field.md`.
 - **2026-11-09** — Applicant Type list when no visa pair is selected. `applicantTypeFilters` in `useDestinationConfiguration.js` uses `fallback_applicant_types` when a Destination Configuration exists, no pair matches, and none is the default. A selected pair still uses that configuration. Frontend rebuilt. Runtime-verified on CRM-LEAD-2026-23862 (France, zone TVG).
 - **2026-11-06** — Destination-change fix on remote. `useDestinationConfiguration.js` exports `keepVisaPairOnNextChange` (revert keeps the restored pair) and ignores stale responses. `src/utils/leadDestinationChange.js` sends `old_zone` / `new_zone` to `check_if_templates_are_same` and restores `custom_zone` on revert, wrapped in `#customization` / `#end_customization`. Frontend rebuilt.
 - **2026-11-04** — Workspace feature/task promoted to completed for dest-config field UX (remote **source-wired**, not runtime-verified). Related doc links updated.
@@ -152,6 +153,10 @@ These diffs exist to close ERPNext Lead gaps that stock Frappe CRM does not have
 
 **source-wired.** Desktop lead page hides Convert to Deal (button + dialog), the email composer icon, and the Emails tab. Mobile lead page hides Convert only. Sidebars comment out Deals, Contacts, Organizations, Call Logs, and Email Templates. Desktop sidebar comments out `GettingStartedBanner`. Mobile `ViewControls` adds the desktop quick-filter row.
 
+### Zone-country label
+
+**runtime-verified** for `Field.vue` (Data tab, desktop, 2026-11-18); **source-wired** for `SidePanelLayout.vue` (field not in the Side Panel layout) and mobile. Approved by the owner on 2026-11-18. The CRM Lead field `custom_resident_of_zone_country` has the meta label `Are you a resident of {country}?`. `zoneCountryLabel.js` loads `Zone` (`name`, `country`) once (`frappe.client.get_list`, cache `VisaguyZoneCountries`) and replaces `{country}` with the country of the lead's `custom_zone`, or "the zone's country" without one. `SidePanelLayout.vue` (side panel label and tooltip) and `Field.vue` (forms, Data tab) call `resolveFieldLabel(field, data)` in place of `field.label`; every other field keeps its label. Clearing the answer on zone change is server-side (`visaguy_crm.server_scripts.lead.lead_hooks.clear_resident_answer_on_zone_change`), not frontend.
+
 ### Cosmetic
 
 **present.** `NoteArea.vue` note title adds `text-ink-gray-9`.
@@ -178,6 +183,7 @@ These exist only in `visaguy_frappe_crm`. After overlay they will be missing; co
 | `src/stores/leadForm.js` | Pinia `lead-form` store: `sendForm`, `createProcessFile`, overlay state, toasts. |
 | `src/constants.js` | Child-table field and Desk path names (see below). |
 | `src/composables/useDestinationConfiguration.js` | Dest-config field UX composable (remote **source-wired**; markers wrap whole file). |
+| `src/components/custom/zoneCountryLabel.js` | `resolveFieldLabel(field, doc)`: fills `{country}` in the label of `custom_resident_of_zone_country` from the lead's zone (2026-11-18, owner-approved; **runtime-verified** on the desktop Data tab). |
 
 `src/constants.js` values **present**:
 
@@ -315,6 +321,18 @@ This file does **not** contain `handleDocumentConfigurationSave` or destination-
 2. Import `onMounted`, `APPLICANT_INFORMATION_FIELD_NAME`, `leadFormStore`. `const { sendForm } = leadFormStore()`. `const reloadLeadData = inject('reloadDataTab', () => {})`.
 3. `const { userZone } = usersStore()`. On mount, if `data.value.mobile_no === ''` and `userZone?.data?.mobile_country_code`, set `data.value.mobile_no` to that code.
 4. Dest-config: `inject('destinationConfiguration', null)`. In the field computed, override Link filters for `custom_visa_category`, `custom_visa_type`, and applicant `type`. In `isFieldVisible`, return false for visa category/type when `!destConfig.hasConfig.value`.
+5. Zone-country label (2026-11-18, owner-approved, `#customization` / `#end_customization`): import `resolveFieldLabel` from `@/components/custom/zoneCountryLabel.js`; render `__(resolveFieldLabel(field, data))` in place of `__(field.label)` in the top label (non-Check fields) and in the Check field `<label>`.
+
+#### `src/components/SidePanelLayout.vue`
+
+- **Approval:** owner, 2026-11-18, label-only change for `custom_resident_of_zone_country`
+- **Date / evidence:** 2026-11-18; `visaguy_frappe_crm` `228f548` (merge `37921a3`)
+- **Kind:** edited upstream
+- **Markers:** `<!-- #customization: zone-country label for custom_resident_of_zone_country -->` / `<!-- #end_customization -->` around the field-label `Tooltip` and text; `// #customization` / `// #end_customization` around the import
+- **Restore:** import `resolveFieldLabel` from `@/components/custom/zoneCountryLabel.js`; in the field row, use `__(resolveFieldLabel(field, data))` for the `Tooltip` `:text` and the label text in place of `__(field.label)`
+- **Wiring:** `data` is the component's `defineModel()`; helper → `frappe.client.get_list` on `Zone`
+- **Desktop vs mobile:** same component on both lead pages
+- **Verification:** source-wired
 
 #### `src/components/FieldLayout/FieldLayout.vue`
 

@@ -37,7 +37,9 @@ Canonical map and reading paths for the VisaGuy workspace.
 
 - [`security-and-privacy.md`](security-and-privacy.md) — auth storage, CORS/guest access, PII/uploads, provider secrets, and recommended follow-up decisions.
 - [`risks-and-open-questions.md`](risks-and-open-questions.md) — evidence-backed risk register and unresolved questions.
+- [`../research/2026-11-17-fileflo-codebase-audit.md`](../research/2026-11-17-fileflo-codebase-audit.md) — full FileFlo code audit: security gaps, bugs, performance, cleanup, and remediation order.
 - [`decisions/`](../decisions/) — accepted architecture decision records.
+- [`../research/2026-11-17-custom-apps-legacy-code-review.md`](../research/2026-11-17-custom-apps-legacy-code-review.md) — legacy code review of 19 custom apps (excluding FileFlo): themes and remediation order; issue registers in [`../features/planned/legacy-code-remediation/`](../features/planned/legacy-code-remediation/README.md).
 
 ## Authority model
 

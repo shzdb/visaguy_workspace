@@ -1,7 +1,7 @@
 # ADR-005: CRM Lead Consultant Assignment and Permission Alignment
 
 **Date:** 2026-10-13  
-**Status:** Accepted  
+**Status:** Accepted, amended 2026-11-17. Point 2 (write permission gated on `consultant_unassigned_lead_restriction`) and the "cancel any other open ToDo" step of point 3 are superseded by [ADR-008](ADR-008-shared-doctype-aware-lead-logic.md). Point 5 is amended below.  
 
 ## Context
 
@@ -35,8 +35,11 @@ We align `CRM Lead` assignment and permission behaviour with standard `Lead` log
 4. **Stale Creator Assignment Cleanup**:
    - A Desk **Server Script** (`Cancel unwanted  todo`) of type `Scheduler Event` (`Daily`) cleans up legacy open `ToDo` records where `allocated_to = lead_owner` and `allocated_to != custom_designated_to`.
 
-5. **Vanilla Frontend**:
-   - Do not customize the upstream Frappe CRM frontend (`apps/crm/frontend` or `visaguy_frappe_crm/frontend`). Leave the frontend clean and unedited to preserve upgrade compatibility.
+5. **Frontend changes only with owner approval** (amended 2026-11-17; was "Vanilla Frontend"):
+   - Never edit `apps/crm/frontend` (the `crm` fork).
+   - Change `visaguy_frappe_crm/frontend` only after the owner explicitly approves that specific change. Prefer a backend fix when it gives the same result.
+   - Every approved change is marked in code with `#customization` / `#end_customization` and recorded in `docs/architecture/frappe-crm-frontend-overrides.md` in the same task, so it can be re-applied after a `crm` upgrade.
+   - Procedure: `.agents/rules/frappe-crm-frontend-overrides.md`.
 
 ## Consequences
 
