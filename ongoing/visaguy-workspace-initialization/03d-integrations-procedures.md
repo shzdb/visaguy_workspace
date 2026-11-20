@@ -145,7 +145,7 @@ Legend:
 
 **Procedure:**
 
-1. Change to the bench root (e.g., `/home/fasil/fasil-bench-v15`).
+1. Change to the bench root (e.g., `<bench>`).
 2. Record baseline:
    ```bash
    bench --version

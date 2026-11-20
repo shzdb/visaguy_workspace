@@ -4,8 +4,7 @@
 
 ## Evidenced topology
 
-- Remote bench host: `erpcode.tridz.in:2257`
-- Bench root: `/home/fasil/fasil-bench-v15`
+- Bench host, root and SSH: see `docs/operations/environment.md` (`/home/fasil/fasil-bench2`)
 - Site: `visaguy`
 - Process manager: Supervisor (or systemd, per `common_site_config.json` keys)
 - Business client deploys via Docker Compose + Jenkins + GitHub Actions.
@@ -18,7 +17,7 @@
 bench --site visaguy backup --with-files
 
 # 2. Record HEADs
-cd /home/fasil/fasil-bench-v15
+cd /home/fasil/fasil-bench2
 for app in apps/*/; do
   echo "$app: $(git -C "$app" rev-parse HEAD)"
 done

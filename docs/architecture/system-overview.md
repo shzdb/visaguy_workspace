@@ -90,7 +90,7 @@
 The Frappe bench runs the following services (from `Procfile`):
 
 - Redis trio: `redis_cache`, `redis_socketio`, `redis_queue`.
-- Web: `bench serve --port 8008`.
+- Web: `bench serve --port 8001`.
 - SocketIO: Node v18 runtime for `apps/frappe/socketio.js`.
 - Watch: `bench watch`.
 - Schedule: `bench schedule`.

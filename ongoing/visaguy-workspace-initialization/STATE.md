@@ -1,19 +1,14 @@
 # Ground facts
 
 - Project: VisaGuy.
-- Workspace: `/home/fasil/Tridz/visaguy_workspace`.
+- This survey (2026-07-20) ran on another developer's machine, frontend checkouts and bench. Their machine paths, host and SSH details were removed. It is not Fasil's environment; for the current bench see `docs/operations/environment.md`.
 - Workspace role: documentation, architecture, decisions, procedures, planning, and status; it must not contain application code, secrets, or production data.
 - Maintained Git organizations: `tridz-dev` and `tvgglobal`.
-- Local frontend repository: `/home/fasil/Tridz/visa_eligibility_checker` (`tvgglobal/visa_eligibility_checker`).
-- Local frontend repository: `/home/fasil/Tridz/visaguy_business_client` (`tridz-dev/visaguy_business_client`).
-- Local frontend repository: `/home/fasil/Tridz/visaguy-website-client` (`tvgglobal/visaguy-website-client`).
-- Environment: Local Frappe bench verified at `/home/fasil/Tridz/bench_v15/`.
+- Frontend repositories surveyed: `tvgglobal/visa_eligibility_checker`, `tridz-dev/visaguy_business_client`, `tvgglobal/visaguy-website-client`.
 - Executor: Kimi Code CLI (`kimi -p`).
-- (Historical) SSH public-key authentication and remote command execution were verified on 2026-07-20. The initial delay was caused by an overly broad home-directory scan, not authentication.
-- Local bench contains 29 app directories; all 29 are listed in `sites/apps.txt`.
-- Site directory: `/home/fasil/Tridz/bench_v15/sites/visaguy` (do not read secrets or production data from it).
+- The surveyed bench contained 29 app directories; all 29 are listed in `sites/apps.txt`.
 - `bench --site visaguy list-apps` confirms 27 installed apps. `employee_self_service` and `mansico_meta_integration` are bench-only, not installed on this site.
-- All investigation is read-only against application repositories and the local bench. Only this workspace may be edited.
+- All investigation is read-only against application repositories and the surveyed bench. Only this workspace may be edited.
 
 # Phase table
 
